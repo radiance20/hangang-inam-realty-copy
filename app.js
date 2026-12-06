@@ -155,7 +155,7 @@ function setupSearchLayout() {
   $('categories').closest('section')?.setAttribute('hidden','');
   board.querySelector('.search-panel').hidden = true;
   const mapPanel = element('section',null,'listing-map-details listing-map-first');
-  const mapHeading = element('h2','한강이남 부동산');
+  const mapHeading = element('h2','강남하우징');
   const mapFilters = link('검색 조건','#search-panel','button');
   const mapBar = element('div',null,'listing-map-bar');
   const mapTitle = element('div',null,'map-bar-title');
@@ -168,12 +168,12 @@ function setupSearchLayout() {
 
   const mapContacts = element('nav',null,'map-bar-contacts');
   mapContacts.setAttribute('aria-label','부동산 상담');
-  const call = link('전화','tel:01035711295','button primary');
-  call.setAttribute('aria-label','010-3571-1295 전화 걸기');
-  const kakao = link('카카오톡','https://pf.kakao.com/_EXQeX','button primary');
+  const call = link('전화','tel:01025921364','button primary');
+  call.setAttribute('aria-label','010-2592-1364 전화 걸기');
+  const kakao = link('카카오톡','https://open.kakao.com/o/sJ56Pf0i','button primary');
   kakao.target = '_blank';
   kakao.rel = 'noopener noreferrer';
-  mapContacts.append(call,link('문자','sms:01035711295','button primary'),kakao);
+  mapContacts.append(call,link('문자','sms:01025921364','button primary'),kakao);
   mapBar.append(mapTitle,mapFilters,mapContacts);
   panel.id = 'search-panel';
   board.removeAttribute('id');
@@ -965,8 +965,8 @@ function detailTable(rows) {
 function detailPhotos(record) {
   const section = element('section',null,'detail-section');
   const heading = element('h2','사진정보');
-  const phone = link('(010-3571-1295)','tel:01035711295');
-  phone.setAttribute('aria-label','010-3571-1295 전화걸기');
+  const phone = link('(010-2592-1364)','tel:01025921364');
+  phone.setAttribute('aria-label','010-2592-1364 전화걸기');
   heading.append(phone);
   section.append(heading);
   if (!record.photoCount) {
@@ -1064,12 +1064,12 @@ async function detail(id) {
     description.append(element('h2','집 특징'),element('p',r.description || '등록된 설명이 없습니다.','detail-copy'));
     const contact = element('section',null,'detail-section');
     const actions = element('div',null,'actions');
-    actions.append(link('전화걸기','tel:01035711295','button'),link('문자 보내기','sms:01035711295','button'),link('카카오톡 상담','https://pf.kakao.com/_EXQeX','button primary'));
+    actions.append(link('전화걸기','tel:01025921364','button'),link('문자 보내기','sms:01025921364','button'),link('카카오톡 상담','https://open.kakao.com/o/sJ56Pf0i','button primary'));
     actions.style.cssText = 'display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1.17fr);gap:4px';
     for (const action of actions.children) {
       action.style.cssText = 'display:grid;place-items:center;min-width:0;min-height:44px;padding:4px 1px;text-align:center;font-size:clamp(.625rem,2.8vw,.9rem);white-space:nowrap';
     }
-    contact.append(element('h2','담당자 정보'),detailTable([['담당자','한강이남 부동산'],['전화번호','010-3571-1295'],['문의',actions]]));
+    contact.append(element('h2','담당자 정보'),detailTable([['담당자','강남하우징'],['전화번호','010-2592-1364'],['문의',actions]]));
     const article = element('article',null,'listing-detail');
     article.append(element('h1',r.title,'listing-heading'),gallery,basic,mapSection,description,contact);
     root.append(article);
@@ -1077,7 +1077,7 @@ async function detail(id) {
     style.textContent = "#detail .listing-detail{background:#fff;border-color:#d8e3ec;overflow:hidden}#detail .listing-heading{margin:0;padding:16px 18px;font-size:1.24rem;line-height:1.45;overflow-wrap:anywhere}#detail .detail-section{border-top:1px solid #d8e3ec}#detail .detail-section h2{margin:0;padding:11px 16px;font-size:1.04rem;background:#f0f5fb;color:#183a5b;border-inline-start:4px solid #326b94}#detail .detail-photo-frame{position:relative;background:#e9eff5;display:grid;place-items:center}#detail .detail-photo-frame img{display:block;width:100%;max-height:480px;aspect-ratio:16/10;object-fit:contain}#detail .detail-photo-frame button,#detail .detail-photo-count{position:absolute;background:#142943e6;color:white;border:0;border-radius:8px}#detail .detail-photo-frame button{top:50%;transform:translateY(-50%);font-size:1.6rem;width:42px;min-height:44px;padding:0}#detail .detail-photo-prev{left:9px}#detail .detail-photo-next{right:9px}#detail .detail-photo-count{bottom:9px;right:9px;padding:3px 8px;font-size:.8rem}#detail .detail-table{border-collapse:collapse;width:100%;font-size:.94rem}#detail .detail-table th,#detail .detail-table td{padding:10px 13px;text-align:left;border-top:1px solid #e2e9f0;vertical-align:middle;overflow-wrap:anywhere}#detail .detail-table th{width:31%;background:#f5f8fc;color:#274967}#detail .detail-prices{display:flex;gap:8px 16px;flex-wrap:wrap;color:#923b18;font-weight:750}#detail .detail-copy{padding:14px 16px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}#detail .detail-section>.actions{padding:10px 14px}#detail .detail-table .actions{gap:5px}#detail .detail-table .button{padding:5px 8px;font-size:.87rem}#detail .detail-section #detailMap{width:100%}";
     document.head.append(style);
     if (hasLocation) showDetailMap(r,mapCanvas);
-    document.title = r.title + ' | 한강이남 부동산';
+    document.title = r.title + ' | 강남하우징';
   } catch (e) { root.append(element('p',e.message,'empty')); }
 }
 $('search').onsubmit = e => { e.preventDefault(); render(); $('count').scrollIntoView({block:'center'}); };
