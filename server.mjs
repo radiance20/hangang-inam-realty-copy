@@ -135,8 +135,8 @@ async function admin(request,env) {
   await env.BUCKET.put(keyFor(id),JSON.stringify({summary,description,photos}),{customMetadata:{summary:JSON.stringify(summary)}});
   return json({id});
 }
-const publicOrigin = 'https://hangang-inam-realty.onrender.com';
-const brandName = '한강이남 부동산';
+const publicOrigin = process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:8787';
+const brandName = '강남하우징';
 const homeDescription = '강남·서초·송파 원룸, 오피스텔, 아파트, 상가·사무실 및 단기임대 매물을 검색하세요.';
 const listingIdPattern = /^[a-f0-9-]{36}$/;
 function escapeMarkup(value) {
